@@ -1937,6 +1937,25 @@ dependencies = [
 ]
 
 [[package]]
+name = "defuse-wallet-two-key"
+version = "0.1.0"
+dependencies = [
+ "borsh",
+ "defuse-crypto",
+ "defuse-wallet",
+ "defuse-wallet-two-key",
+ "hex",
+ "near-kit",
+ "near-kit-sandbox",
+ "near-sdk",
+ "serde",
+ "serde_json",
+ "sha2 0.11.1",
+ "thiserror 2.0.21",
+ "tokio",
+]
+
+[[package]]
 name = "defuse-wallet-webauthn"
 version = "0.1.0"
 dependencies = [
