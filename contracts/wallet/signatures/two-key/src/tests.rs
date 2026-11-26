@@ -23,8 +23,22 @@ struct Case {
     valid: bool,
 }
 
+const VECTORS: &str = include_str!("../vectors/halves.json");
+
 fn vectors() -> Vectors {
-    serde_json::from_str(include_str!("../vectors/halves.json")).unwrap()
+    serde_json::from_str(VECTORS).unwrap()
+}
+
+/// Implementations that sign for this contract carry a byte-identical copy of
+/// the file and hold the same hash.
+#[test]
+fn vectors_are_the_published_ones() {
+    use sha2::{Digest, Sha256};
+
+    assert_eq!(
+        hex::encode(Sha256::digest(VECTORS)),
+        "759bf4f31742717e1d7fa919e3a9ba9ad76810fcc725bf75e5dc13295e07fd60"
+    );
 }
 
 #[test]
