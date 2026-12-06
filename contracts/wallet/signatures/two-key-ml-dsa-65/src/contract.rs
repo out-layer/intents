@@ -1,25 +1,23 @@
 use defuse_wallet::{State, contract::Error, wallet};
 use near_sdk::{FunctionError, env, near};
 
-use crate::{TwoKeyPublicKey, WalletTwoKey};
+use crate::{TwoKeyPublicKey, WalletTwoKeyMlDsa65};
 
 wallet! {
     #[wallet(
-        schema = WalletTwoKey,
+        schema = WalletTwoKeyMlDsa65,
         metadata(
-            standard(standard = "wallet-two-key", version = "1.0.0")
+            standard(standard = "wallet-two-key-ml-dsa-65", version = "1.0.0")
         )
     )]
-    /// Wallet Contract variant that requires two Ed25519 signatures, the
-    /// agent's and the TEE's.
     struct Contract(_);
 }
 
 #[near]
 impl Contract {
     /// Initialize a wallet contract on the existing account with the given
-    /// pair of public keys (see [`TwoKeyPublicKey`] for the text form), no
-    /// extensions and the default timeout.
+    /// pair of public key hashes (see [`TwoKeyPublicKey`] for the text
+    /// form), no extensions and the default timeout.
     ///
     /// This method is allowed to be called only by the current
     /// account itself. It's recommended to call this method

@@ -75,7 +75,7 @@ CONTRACT_CRATES := \
     defuse-wallet-ed25519 \
     defuse-wallet-ml-dsa-65 \
     defuse-wallet-no-sign \
-    defuse-wallet-two-key \
+    defuse-wallet-two-key-ml-dsa-65 \
     defuse-wallet-webauthn-ed25519 \
     defuse-wallet-webauthn-p256 \
     defuse-treasury-logger \

@@ -1,7 +1,7 @@
 lints.workspace = true
 
 [package]
-name = "defuse-wallet-two-key"
+name = "defuse-wallet-two-key-ml-dsa-65"
 edition.workspace = true
 version = "0.1.0"
 rust-version.workspace = true
@@ -12,13 +12,19 @@ readme = "README.md"
 crate-type = ["cdylib", "rlib"]
 
 [dependencies]
-borsh = { workspace = true, features = ["derive"] }
-defuse-crypto = { workspace = true, features = ["borsh", "ed25519"] }
+defuse-crypto = { workspace = true, features = ["borsh", "fmt", "ml-dsa"] }
 defuse-wallet = { workspace = true, features = ["borsh", "digest"] }
+defuse-wallet-ml-dsa-65.workspace = true
+
+base64.workspace = true
+borsh = { workspace = true, features = ["derive"] }
 hex.workspace = true
+serde = { workspace = true, features = ["derive"] }
 thiserror.workspace = true
 
+defuse-wallet-sdk = { workspace = true, default-features = false, optional = true }
 near-sdk = { workspace = true, optional = true }
+serde_json = { workspace = true, optional = true }
 
 [features]
 abi = [
@@ -28,20 +34,23 @@ abi = [
   "near-sdk?/abi",
 ]
 
-contract = ["defuse-wallet/near-contract", "dep:near-sdk"]
+signer = ["defuse-crypto/signing", "dep:defuse-wallet-sdk", "dep:serde_json"]
+
+contract = [
+  "defuse-crypto/borsh",
+  "defuse-wallet/near-contract",
+  "dep:near-sdk",
+]
 
 [dev-dependencies]
-defuse-wallet-two-key = { path = ".", features = ["abi", "contract"] }
+defuse-wallet-two-key-ml-dsa-65 = { path = ".", features = ["abi", "signer", "contract"] }
 
-defuse-crypto = { workspace = true, features = ["signing"] }
-defuse-wallet = { workspace = true, features = ["json", "near-kit", "serde", "std"] }
-
+defuse-wallet-sdk = { workspace = true, features = ["near-kit"] }
 near-kit = { workspace = true, features = ["contracts", "rpc"] }
 near-kit-sandbox.workspace = true
-serde = { workspace = true, features = ["derive"] }
 serde_json.workspace = true
 sha2.workspace = true
-tokio = { workspace = true, features = ["macros", "rt"] }
+tokio = { workspace = true, features = ["macros", "rt", "sync"] }
 
 near-sdk = { workspace = true, features = ["unit-testing"] }
 

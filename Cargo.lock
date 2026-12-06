@@ -1960,13 +1960,16 @@ dependencies = [
 ]
 
 [[package]]
-name = "defuse-wallet-two-key"
+name = "defuse-wallet-two-key-ml-dsa-65"
 version = "0.1.0"
 dependencies = [
+ "base64 0.22.1",
  "borsh",
  "defuse-crypto",
  "defuse-wallet",
- "defuse-wallet-two-key",
+ "defuse-wallet-ml-dsa-65",
+ "defuse-wallet-sdk",
+ "defuse-wallet-two-key-ml-dsa-65",
  "hex",
  "near-kit",
  "near-kit-sandbox",
